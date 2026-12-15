@@ -28,6 +28,11 @@ def test_parse_measurement_regular_line():
     with pytest.raises(ValueError):
         parse_measurement("")
 
+def test_parse_measurement():
+    result = parse_measurement(" Köln ; 14:21 ; 21.7 ")
+
+    assert result == ("Köln", 861, 21.7)
+
 def test_filter_by_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
