@@ -25,8 +25,7 @@ def test_parse_time_regular_time():
 
 
 def test_parse_measurement_regular_line():
-    with pytest.raises(ValueError):
-        parse_measurement("")
+     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
 
 def test_parse_measurement():
     result = parse_measurement(" Köln ; 14:21 ; 21.7 ")
@@ -53,6 +52,22 @@ def test_average_temperature_regular_values():
 
     assert average_temperature(measurements, "Köln") == 15.0
 
+def test_filter_temperature_boundaries():
+    measurements = [
+        ("Köln", 600, 9.0),
+        ("Bonn", 700, 10.0),
+        ("Berlin", 800, 15.0),
+        ("Hamburg", 900, 20.0),
+        ("Düsseldorf", 1000, 21.0)
+    ]
+
+    result = filter_by_temperature(measurements, 10.0, 20.0)
+
+    assert result == [
+        ("Bonn", 700, 10.0),
+        ("Berlin", 800, 15.0),
+        ("Hamburg", 900, 20.0)
+    ]
 
 def test_hottest_measurement_with_unique_maximum():
     measurements = [
